@@ -1,0 +1,9 @@
+bin/
+*.exe
+.env*
+*.dump*
+scripts/
+ops/
+.github/
+.git/
+.vercel/

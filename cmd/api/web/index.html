@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SchemaSync · Migration console</title>
+<link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<svg aria-hidden="true" class="sprites" xmlns="http://www.w3.org/2000/svg">
+<symbol id="mark" viewBox="0 0 32 32"><path d="m16 1 15 8-15 8L1 9z" fill="#75d9ff"/><path d="m1 13 15 8 15-8v5l-15 8-15-8z" fill="#6289ff"/><path d="m1 21 15 8 15-8v4l-15 7-15-7z" fill="#4263ec"/></symbol>
+</svg>
+<section id="login">
+<div class="intro"><div class="brand"><svg><use href="#mark"/></svg>SchemaSync</div>
+<div class="headline"><h1>Know when it’s safe<br>to switch.</h1><p>Track every consumer, review recent access and check the gate before retiring a field.</p></div>
+<svg class="diagram" viewBox="0 0 540 200" aria-hidden="true"><defs><linearGradient id="line"><stop stop-color="#5894ff"/><stop offset="1" stop-color="#6ae6dc"/></linearGradient></defs>
+<g fill="none" stroke="url(#line)" stroke-width="2"><path d="M40 30H123Q145 30 145 52V78Q145 100 167 100H390Q412 100 412 78V52Q412 30 434 30H508M40 100H508M40 170H123Q145 170 145 148V122Q145 100 167 100H390Q412 100 412 122V148Q412 170 434 170H508"/>
+<g fill="#142543" stroke="#779cff"><circle cx="40" cy="30" r="8"/><circle cx="40" cy="100" r="8"/><circle cx="40" cy="170" r="8"/></g>
+<g fill="#54dac3" stroke="#18445d" stroke-width="5"><circle cx="508" cy="30" r="9"/><circle cx="508" cy="100" r="9"/><circle cx="508" cy="170" r="9"/></g></g>
+<rect x="230" y="60" width="80" height="80" rx="19" fill="#1b325a" stroke="#537cbd"/><use href="#mark" x="247" y="77" width="46" height="46"/></svg>
+</div>
+<form id="access"><span class="eyebrow">Migration console</span><h2>Open your registry</h2>
+<p>Use the personal access key assigned to your dashboard role.</p>
+<label for="key">Dashboard key</label><input id="key" name="key" type="password" required autocomplete="off" placeholder="Enter your access key">
+<button class="primary" type="submit">Sign in <span>→</span></button>
+<div id="loginError" role="alert"></div>
+<small>Keys stay in memory for this tab. Refreshing the page signs you out.</small></form>
+</section>
+<section id="shell" hidden>
+<aside><div class="brand"><svg><use href="#mark"/></svg>SchemaSync</div>
+<nav aria-label="Workspace"></nav>
+<div class="profile"><div id="identity"></div><button id="logout">Sign out</button></div></aside>
+<main>
+<header><div class="selectWrap"><label for="change">Change</label><select id="change"></select></div>
+<div class="updates"><span id="sync" aria-live="polite"></span><button id="reload" title="Refresh data" aria-label="Refresh data"></button><button id="out">Sign out</button></div></header>
+<div id="notice" role="alert" hidden></div>
+<div id="view"></div>
+</main>
+</section>
+<dialog id="edit"><form id="transition"><span class="eyebrow" id="permission"></span><h2 id="serviceName"></h2><p id="current"></p>
+<label for="status">New status</label><select id="status" required></select>
+<p id="explain"></p><div role="alert" id="submitError"></div>
+<footer><button type="button" id="cancel">Cancel</button><button class="primary" type="submit">Confirm change</button></footer></form></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

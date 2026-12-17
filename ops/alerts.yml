@@ -1,0 +1,20 @@
+groups:
+  - name: schemasync
+    rules:
+      - alert: SchemaSyncUnavailable
+        expr: up{job="schemasync"} == 0 or absent(up{job="schemasync"}) or schemasync_database_up == 0
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Check ssd readiness, scrape credentials and registry connectivity"
+      - alert: SchemaSyncStaleTelemetry
+        expr: schemasync_stale_assets > 0
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Check telemetry checkpoints and source permissions"
+      - alert: SchemaSyncGateErrors
+        expr: increase(schemasync_gate_total{result="error"}[5m]) > 0
+        labels: {severity: warning}
+        annotations:
+          summary: "Investigate registry errors, invalid change IDs and concurrency limits"

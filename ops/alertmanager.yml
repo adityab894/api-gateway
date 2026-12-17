@@ -1,0 +1,11 @@
+route:
+  receiver: oncall
+  group_by: [alertname, job]
+  group_wait: 10s
+  group_interval: 1m
+  repeat_interval: 4h
+receivers:
+  - name: oncall
+    webhook_configs:
+      - url_file: /run/secrets/alert_webhook
+        send_resolved: true
